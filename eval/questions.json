@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Combien de commandes ont été passées au total ?",
+    "reference_sql": "SELECT COUNT(*) FROM orders"
+  },
+  {
+    "question": "Quel est le chiffre d'affaires total ?",
+    "reference_sql": "SELECT SUM(oi.quantity * oi.unit_price) FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed'"
+  },
+  {
+    "question": "Quelles sont les 5 villes qui comptent le plus de clients ?",
+    "reference_sql": "SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY n DESC LIMIT 5"
+  },
+  {
+    "question": "Quel est le produit le plus vendu en quantité ?",
+    "reference_sql": "SELECT p.name, SUM(oi.quantity) AS q FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY p.name ORDER BY q DESC LIMIT 1"
+  },
+  {
+    "question": "Quel est le chiffre d'affaires par mois en 2026 ?",
+    "reference_sql": "SELECT strftime('%Y-%m', o.order_date) AS month, SUM(oi.quantity * oi.unit_price) AS revenue FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY month ORDER BY month"
+  },
+  {
+    "question": "How many orders were placed in each city?",
+    "reference_sql": "SELECT c.city, COUNT(*) AS n FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY c.city"
+  },
+  {
+    "question": "Quel est le panier moyen des commandes terminées ?",
+    "reference_sql": "SELECT SUM(oi.quantity * oi.unit_price) / COUNT(DISTINCT o.id) FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed'"
+  },
+  {
+    "question": "Quels sont les 5 produits qui génèrent le plus de chiffre d'affaires ?",
+    "reference_sql": "SELECT p.name, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY p.name ORDER BY revenue DESC LIMIT 5"
+  },
+  {
+    "question": "Quel est le chiffre d'affaires par catégorie de produits ?",
+    "reference_sql": "SELECT cat.name, SUM(oi.quantity * oi.unit_price) AS revenue FROM categories cat JOIN products p ON p.category_id = cat.id JOIN order_items oi ON oi.product_id = p.id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY cat.name"
+  },
+  {
+    "question": "Combien de clients habitent à Casablanca ?",
+    "reference_sql": "SELECT COUNT(*) FROM customers WHERE city = 'Casablanca'"
+  },
+  {
+    "question": "Quel est le prix moyen des produits de la catégorie Électronique ?",
+    "reference_sql": "SELECT AVG(p.unit_price) FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Électronique'"
+  },
+  {
+    "question": "Combien de commandes pour chaque statut ?",
+    "reference_sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status"
+  },
+  {
+    "question": "Quel client a dépensé le plus au total ?",
+    "reference_sql": "SELECT cu.name, SUM(oi.quantity * oi.unit_price) AS spent FROM customers cu JOIN orders o ON o.customer_id = cu.id JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY cu.id, cu.name ORDER BY spent DESC LIMIT 1"
+  },
+  {
+    "question": "Quelle quantité totale d'huile d'argan a été vendue ?",
+    "reference_sql": "SELECT SUM(oi.quantity) FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN orders o ON o.id = oi.order_id WHERE p.name = 'Huile d''argan pure 250 ml' AND o.status = 'completed'"
+  },
+  {
+    "question": "Quel est le chiffre d'affaires du mois de mars 2026 ?",
+    "reference_sql": "SELECT SUM(oi.quantity * oi.unit_price) FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed' AND strftime('%Y-%m', o.order_date) = '2026-03'"
+  },
+  {
+    "question": "How many orders were placed in December 2026?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE strftime('%Y-%m', order_date) = '2026-12'"
+  },
+  {
+    "question": "Quelles sont les 3 catégories les plus vendues en quantité ?",
+    "reference_sql": "SELECT cat.name, SUM(oi.quantity) AS q FROM categories cat JOIN products p ON p.category_id = cat.id JOIN order_items oi ON oi.product_id = p.id JOIN orders o ON o.id = oi.order_id WHERE o.status = 'completed' GROUP BY cat.name ORDER BY q DESC LIMIT 3"
+  },
+  {
+    "question": "Quel est le produit le plus cher du catalogue ?",
+    "reference_sql": "SELECT name, unit_price FROM products ORDER BY unit_price DESC LIMIT 1"
+  },
+  {
+    "question": "How many products are in the catalog?",
+    "reference_sql": "SELECT COUNT(*) FROM products"
+  },
+  {
+    "question": "Quel est le chiffre d'affaires par segment de client ?",
+    "reference_sql": "SELECT cu.segment, SUM(oi.quantity * oi.unit_price) AS revenue FROM customers cu JOIN orders o ON o.customer_id = cu.id JOIN order_items oi ON oi.order_id = o.id WHERE o.status = 'completed' GROUP BY cu.segment"
+  },
+  {
+    "question": "Quelle ville génère le plus de chiffre d'affaires ?",
+    "reference_sql": "SELECT c.city, SUM(oi.quantity * oi.unit_price) AS revenue FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN customers c ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.city ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+    "question": "Combien de lignes de commande y a-t-il au total ?",
+    "reference_sql": "SELECT COUNT(*) FROM order_items"
+  },
+  {
+    "question": "Combien de commandes le client qui commande le plus a-t-il passées ?",
+    "reference_sql": "SELECT COUNT(*) AS n FROM orders GROUP BY customer_id ORDER BY n DESC LIMIT 1"
+  },
+  {
+    "question": "Quel est le nombre de commandes par mois ?",
+    "reference_sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS n FROM orders GROUP BY month"
+  },
+  {
+    "question": "Quels produits n'ont jamais été vendus ?",
+    "reference_sql": "SELECT p.name FROM products p LEFT JOIN order_items oi ON oi.product_id = p.id WHERE oi.id IS NULL"
+  }
+]
