@@ -6,6 +6,16 @@ Built with Python, FastAPI, Streamlit, Plotly and the Groq API (`qwen/qwen3.8-27
 
 ---
 
+## Screenshots
+
+Live deployment: http://130.110.246.177:8000
+
+![Revenue by city — generated SQL, result table and bar chart](docs/images/agent-desktop.png)
+
+![Top 5 products — generated SQL, result table and pie chart](docs/images/agent-chart.png)
+
+<img src="docs/images/agent-mobile.png" alt="Mobile view — best-selling product in Casablanca" width="320">
+
 ## The agentic loop
 
 ```
